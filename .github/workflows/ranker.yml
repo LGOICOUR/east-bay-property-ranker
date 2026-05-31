@@ -1,0 +1,45 @@
+name: ranker
+
+on:
+  # Manual "Run workflow" button (Actions tab / GitHub mobile app).
+  workflow_dispatch:
+
+  # The original setup also ran daily and on every push to main. They're left
+  # commented so this public copy doesn't try to run — and fail — without a
+  # GMAIL_APP_PASSWORD secret configured. Uncomment to enable the daily email:
+  # schedule:
+  #   - cron: "0 14 * * *"   # 14:00 UTC ≈ 7am Pacific
+  # push:
+  #   branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run ranker
+        env:
+          SKIP_DB: "1"   # CI runners are ephemeral; skip SQLite history
+        run: python3 run.py   # auto-falls-back to demo if REDFIN_CSV_URLS is empty
+
+      - name: Stamp date
+        id: date
+        run: echo "today=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Send email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: your-email@gmail.com
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          subject: "East Bay Ranker — ${{ steps.date.outputs.today }}"
+          to: your-email@gmail.com
+          from: East Bay Ranker <your-email@gmail.com>
+          html_body: file://dashboard.html

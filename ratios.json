@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "last_updated": "2026-04-18",
+    "source": "manual defaults",
+    "notes": "Per-neighborhood list-to-sale ratios. >1.0 means homes sell over ask. Refreshed automatically when REDFIN_SOLD_CSV_URLS is configured (see calibrate.py). Edit manually otherwise."
+  },
+  "default": 1.10,
+  "neighborhoods": {
+    "piedmont": 1.22,
+    "rockridge": 1.20,
+    "redwood heights": 1.18,
+    "upper laurel": 1.15,
+    "dimond": 1.15,
+    "laurel": 1.15,
+    "north berkeley": 1.12,
+    "elmwood": 1.15,
+    "claremont": 1.18,
+    "thousand oaks": 1.12,
+    "berkeley hills": 1.10,
+    "bay farm": 1.08
+  }
+}

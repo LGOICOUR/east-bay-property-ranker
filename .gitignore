@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+dashboard.html
+
+# HPI data is license-restricted and intentionally not committed
+# (see DATA_LICENSES.md). Generate locally with build_hpi_db.py.
+hpi.json
+_site/
+cron.log
+.DS_Store
+.venv/
